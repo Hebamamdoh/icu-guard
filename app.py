@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="ICU-Guard Agent | حارس العناية الذكي",
+    page_title="حارس العناية الذكي | ICU-Guard Agent",
     page_icon="🩺",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -19,168 +19,254 @@ st.markdown(
         font-family: 'Cairo', sans-serif;
         direction: rtl;
         text-align: right;
-        background-color: #f1f5f9;
+        background-color: #eef2f7;
         color: #0f172a;
     }
 
     .block-container {
-        padding-top: 1.2rem;
+        padding-top: 1rem;
         padding-bottom: 2.5rem;
-        max-width: 1380px;
+        max-width: 1400px;
     }
 
-    /* إصلاح اتجاه سلايدرات ستريملت حتى لا تتداخل الأرقام مع التسميات */
     div[data-testid="stSlider"] > div {
         direction: ltr;
     }
-    div[data-testid="stSlider"] label {
-        direction: rtl;
-        text-align: right;
-        width: 100%;
-        font-weight: 700;
-        color: #1e293b;
-        font-size: 0.95rem;
+    div[data-testid="stSlider"] label,
+    div[data-testid="stSlider"] p,
+    div[data-testid="stCheckbox"] label,
+    div[data-testid="stCheckbox"] p,
+    div[data-testid="stTextInput"] label,
+    div[data-testid="stTextInput"] p,
+    div[data-testid="stRadio"] label,
+    div[data-testid="stRadio"] p {
+        direction: rtl !important;
+        text-align: right !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
     }
 
-    .hero-banner {
-        background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
-        color: #ffffff !important;
-        border-radius: 18px;
-        padding: 22px 26px;
-        margin-bottom: 16px;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    .icu-header {
+        background: linear-gradient(95deg, #0b2559 0%, #143d8d 55%, #1d4ed8 100%);
+        color: #ffffff;
+        border-radius: 12px;
+        padding: 18px 24px;
+        margin-bottom: 12px;
+        box-shadow: 0 4px 14px rgba(11, 37, 89, 0.16);
     }
-    .hero-badge {
-        display: inline-block;
-        background: rgba(255, 255, 255, 0.16);
-        color: #f0f9ff !important;
-        padding: 4px 12px;
-        border-radius: 999px;
-        font-size: 0.82rem;
-        font-weight: 700;
-        margin-bottom: 8px;
-    }
-    .hero-title {
-        font-size: 1.75rem;
+    .icu-header h1 {
+        color: #ffffff;
+        font-size: 1.55rem;
         font-weight: 800;
-        color: #ffffff !important;
-        margin: 0 0 6px 0;
+        margin: 0 0 4px 0;
     }
-    .hero-desc {
-        font-size: 0.96rem;
-        color: #e2e8f0 !important;
+    .icu-header p {
+        color: #e2e8f0;
+        font-size: 0.9rem;
         margin: 0;
-        line-height: 1.6;
     }
 
-    .card-surface {
-        background: #ffffff;
+    .preset-bar {
+        background-color: #ffffff;
         border: 1px solid #cbd5e1;
-        border-radius: 16px;
-        padding: 18px 20px;
-        margin-bottom: 14px;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
     }
-    .card-title {
-        font-size: 1.1rem;
+
+    .sec-card {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        color: #0f172a;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .sec-title {
+        font-size: 1.05rem;
         font-weight: 800;
         color: #0f172a;
         margin-bottom: 12px;
-        border-bottom: 2px solid #e2e8f0;
         padding-bottom: 8px;
-    }
-
-    .metric-box {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 14px;
-        padding: 14px 16px;
-        text-align: right;
-    }
-    .metric-lbl {
-        font-size: 0.84rem;
-        font-weight: 700;
-        color: #475569;
-    }
-    .metric-num {
-        font-size: 1.55rem;
-        font-weight: 800;
-        color: #0f172a;
-        margin: 4px 0;
-    }
-    .metric-sub {
-        font-size: 0.8rem;
-        color: #64748b;
-    }
-
-    /* تصميم هاتف ذكي واضح ومنظم */
-    .smart-phone {
-        background: #0b1120;
-        border: 4px solid #334155;
-        border-radius: 32px;
-        padding: 14px;
-        max-width: 370px;
-        margin: 0 auto;
-        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22);
-        color: #f8fafc !important;
-    }
-    .phone-top {
+        border-bottom: 1px solid #e2e8f0;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: #1e293b;
-        color: #e2e8f0 !important;
-        padding: 7px 12px;
-        border-radius: 18px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        margin-bottom: 12px;
-    }
-    .phone-section {
-        background: #1e293b;
-        border-radius: 14px;
-        padding: 11px 12px;
-        margin-bottom: 10px;
-        color: #f8fafc !important;
-        font-size: 0.86rem;
-        line-height: 1.55;
-    }
-    .phone-section * {
-        color: #f8fafc !important;
-    }
-    .phone-warn {
-        border-right: 5px solid #f59e0b;
-        background: #292111;
-    }
-    .phone-crit {
-        border-right: 5px solid #ef4444;
-        background: #2f1417;
-    }
-    .phone-ok {
-        border-right: 5px solid #10b981;
-        background: #112921;
-    }
-    .phone-doc {
-        border-right: 5px solid #38bdf8;
-        background: #112238;
-    }
-    .phone-ack {
-        border-right: 5px solid #a78bfa;
-        background: #1f1733;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
-    .just-panel {
-        background: #f8fafc;
-        border: 1px solid #93c5fd;
-        border-right: 6px solid #1d4ed8;
-        border-radius: 14px;
-        padding: 16px 18px;
+    .summary-box {
+        background-color: #f0fdf4;
+        border: 1px solid #86efac;
+        border-right: 5px solid #16a34a;
+        border-radius: 10px;
+        padding: 12px 14px;
         margin-bottom: 12px;
-        line-height: 1.65;
+        color: #0f172a;
+        font-size: 0.9rem;
+        line-height: 1.7;
     }
-    .pill-warn { background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; display: inline-block; margin-bottom: 6px; }
-    .pill-crit { background: #fee2e2; color: #991b1b; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; display: inline-block; margin-bottom: 6px; }
-    .pill-ok   { background: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; display: inline-block; margin-bottom: 6px; }
+    .summary-box .s-head {
+        color: #15803d;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+
+    .item-row {
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        color: #0f172a;
+        font-size: 0.86rem;
+    }
+    .item-row .i-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+    .item-row .i-sub {
+        color: #334155;
+        font-size: 0.8rem;
+        margin-top: 2px;
+    }
+
+    .badge-amber {
+        background-color: #fef3c7;
+        color: #78350f;
+        border: 1px solid #f59e0b;
+        border-radius: 999px;
+        padding: 3px 11px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+    .badge-red {
+        background-color: #fee2e2;
+        color: #7f1d1d;
+        border: 1px solid #ef4444;
+        border-radius: 999px;
+        padding: 3px 11px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+    .badge-green {
+        background-color: #dcfce7;
+        color: #14532d;
+        border: 1px solid #22c55e;
+        border-radius: 999px;
+        padding: 3px 11px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .phone-box {
+        background-color: #0f172a;
+        border: 4px solid #334155;
+        border-radius: 26px;
+        padding: 14px 12px;
+        color: #f8fafc;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+    .phone-top-bar {
+        text-align: center;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #334155;
+    }
+    .phone-top-bar .p-app {
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 0.96rem;
+    }
+    .phone-top-bar .p-sub {
+        color: #cbd5e1;
+        font-size: 0.76rem;
+        margin-top: 2px;
+    }
+    .phone-top-bar .p-doc {
+        color: #93c5fd;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-top: 3px;
+    }
+    .phone-alert-banner {
+        background-color: #1e293b;
+        border: 1px solid #475569;
+        color: #ffffff;
+        border-radius: 8px;
+        padding: 7px 10px;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+    .phone-row {
+        background-color: #1e293b;
+        border-right: 4px solid #f59e0b;
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        color: #f8fafc;
+        font-size: 0.8rem;
+    }
+    .phone-row.crit {
+        border-right-color: #ef4444;
+    }
+    .phone-row.ok {
+        border-right-color: #10b981;
+    }
+    .phone-row .r-label {
+        color: #ffffff;
+        font-weight: 700;
+    }
+    .phone-row .r-desc {
+        color: #cbd5e1;
+        font-size: 0.74rem;
+    }
+    .phone-row .r-val {
+        background-color: #334155;
+        color: #ffffff;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-weight: 800;
+        font-size: 0.76rem;
+        white-space: nowrap;
+    }
+    .phone-note-box {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 10px;
+        margin-top: 8px;
+        color: #f1f5f9;
+        font-size: 0.78rem;
+        line-height: 1.6;
+    }
+    .phone-note-box .n-title {
+        color: #93c5fd;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+    .phone-note-box .n-ack {
+        color: #fde68a;
+        font-weight: 700;
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px solid #334155;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -190,132 +276,181 @@ st.markdown(
 def init_state():
     if "events_log" not in st.session_state:
         st.session_state.events_log = []
-    if "doctor_ack" not in st.session_state:
-        st.session_state.doctor_ack = "بانتظار استجابة الطبيب"
+    if "ack_text" not in st.session_state:
+        st.session_state.ack_text = "بانتظار تأكيد استلام الطبيب المناوب"
+    if "last_sync" not in st.session_state:
+        st.session_state.last_sync = datetime.now().strftime("%H:%M:%S")
+    if "sim_spo2" not in st.session_state:
+        st.session_state.sim_spo2 = 88.0
+    if "sim_hr" not in st.session_state:
+        st.session_state.sim_hr = 82.0
+    if "sim_sbp" not in st.session_state:
+        st.session_state.sim_sbp = 122.0
+    if "sim_sqi" not in st.session_state:
+        st.session_state.sim_sqi = 0.35
+    if "sim_motion" not in st.session_state:
+        st.session_state.sim_motion = True
+    if "selected_preset" not in st.session_state:
+        st.session_state.selected_preset = "motion"
+
+
+def apply_preset(mode: str):
+    st.session_state.selected_preset = mode
+    if mode == "stable":
+        st.session_state.sim_spo2 = 97.0
+        st.session_state.sim_hr = 80.0
+        st.session_state.sim_sbp = 122.0
+        st.session_state.sim_sqi = 0.94
+        st.session_state.sim_motion = False
+    elif mode == "motion":
+        st.session_state.sim_spo2 = 88.0
+        st.session_state.sim_hr = 82.0
+        st.session_state.sim_sbp = 122.0
+        st.session_state.sim_sqi = 0.35
+        st.session_state.sim_motion = True
+    elif mode == "critical":
+        st.session_state.sim_spo2 = 85.0
+        st.session_state.sim_hr = 122.0
+        st.session_state.sim_sbp = 84.0
+        st.session_state.sim_sqi = 0.90
+        st.session_state.sim_motion = False
 
 
 def generate_history(n_points: int = 24, seed: int = 42) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     steps = [f"T-{n_points - i}" for i in range(n_points)]
-    hr = np.round(rng.normal(81.0, 2.5, size=n_points), 1)
-    spo2 = np.round(rng.normal(97.0, 0.8, size=n_points), 1)
-    sbp = np.round(rng.normal(122.0, 3.5, size=n_points), 1)
-    sqi = np.round(rng.uniform(0.84, 0.98, size=n_points), 2)
+    hr = np.round(rng.normal(81.0, 2.2, size=n_points), 1)
+    spo2 = np.round(rng.normal(97.0, 0.7, size=n_points), 1)
+    sbp = np.round(rng.normal(122.0, 3.0, size=n_points), 1)
+    sqi = np.round(rng.uniform(0.85, 0.98, size=n_points), 2)
     return pd.DataFrame(
         {
             "اللحظة": steps,
             "تشبع الأكسجين SpO2 (%)": spo2,
-            "معدل النبض HR (bpm)": hr,
-            "ضغط الدم الانقباضي SBP (mmHg)": sbp,
+            "معدل النبض HR": hr,
+            "ضغط الدم الانقباضي SBP": sbp,
             "جودة الإشارة SQI": sqi,
         }
     )
 
 
-def analyze_alert(
+def evaluate_case(
     spo2: float,
+    target_spo2: float,
     hr: float,
     sbp: float,
     sqi: float,
     motion: bool,
     base_hr: float,
     base_sbp: float,
-    has_history: bool,
-    has_sqi: bool,
 ) -> dict:
-    hr_stable = abs(hr - base_hr) <= 10.0
-    sbp_stable = abs(sbp - base_sbp) <= 15.0
-    s_stable = hr_stable and sbp_stable
-
-    p_low_spo2 = spo2 < 90.0
+    p_low = spo2 < target_spo2
     m_motion = bool(motion)
-    q_low_sqi = (sqi < 0.50) if has_sqi else False
-    cond_a = p_low_spo2 and m_motion and q_low_sqi and s_stable
+    q_low = sqi < 0.50
+    hr_ok = abs(hr - base_hr) <= 12.0
+    sbp_ok = abs(sbp - base_sbp) <= 18.0
+    s_stable = hr_ok and sbp_ok
 
-    if (not has_history) or (not has_sqi):
-        status_label = "قاعدة احترازية — مراجعة عاجلة"
-        pill_class = "pill-warn"
-        phone_class = "phone-warn"
-        formula = "Precautionary : (¬H ∨ ¬Q_avail) → Escalate_Review"
-        term = "(s_prec · t_missing)"
-        details = "نقص في القراءات المرجعية أو مؤشر جودة الإشارة؛ يتطلب فحصًا مباشرًا."
-        action = "تصعيد الإنذار للمراجعة السريرية الفورية دون افتراض الاستقرار."
-        reason = "تعذر التحقق الكامل من السياق أو جودة الإشارة؛ فُعّلت القاعدة الاحترازية."
-    elif cond_a:
-        status_label = "أثر حركي / اضطراب إشارة محتمل"
-        pill_class = "pill-warn"
-        phone_class = "phone-warn"
+    cond_motion_artifact = p_low and m_motion and q_low and s_stable
+    cond_critical = p_low and ((not s_stable) or (sbp < 90.0))
+
+    if cond_motion_artifact:
+        category = "اشتباه أثر حركي / حركة مريض"
+        pill_cls = "badge-amber"
+        card_cls = ""
         formula = "s : (A → B)   |   A = P ∧ M ∧ Q ∧ S"
         term = "(s · t)"
-        details = (
-            f"انخفاض SpO2 إلى {spo2:.1f}% مع حركة ({'نعم' if motion else 'لا'}) "
-            f"وجودة إشارة ({sqi:.2f}) واستقرار HR ({hr:.0f}) وSBP ({sbp:.0f})."
+        summary = (
+            f"يُرجّح مسار الإنذار في هاتف الطبيب أن هبوط SpO2 إلى {spo2:.1f}% يترافق مع حركة المريض "
+            f"وضعف جودة الإشارة (SQI={sqi:.2f})، بينما بقيت المؤشرات المصاحبة (HR={hr:.0f}، SBP={sbp:.0f}) "
+            f"متوافقة مع خط الأساس. وعليه يوصى بالتحقق السريع من المستشعر وإعادة التقييم دون إغفال المتابعة."
         )
-        action = "تحقق عاجل من القراءة وفحص المستشعر مع استمرار المراقبة وإخطار الفريق الطبي."
-        reason = "تحققت الشروط الأربعة (P ∧ M ∧ Q ∧ S) فاشتُقّت النتيجة B بالحد المركب (s · t) دون إلغاء التنبيه تلقائيًا."
-    elif p_low_spo2 and (not s_stable or sbp < 90.0):
-        status_label = "حدث حرج محتمل — تصعيد فوري"
-        pill_class = "pill-crit"
-        phone_class = "phone-crit"
+        counterfactual = (
+            "الاختيار البديل المضاد (Counterfactual): لو لم يظهر أثر حركي أو ضعف في جودة الإشارة مع استمرار "
+            "انخفاض SpO2، لانتقل التقييم فورًا نحو حالة حرجة تستدعي تصعيدًا أعلى."
+        )
+        action = "تحقق عاجل من المستشعر وجودة الإشارة مع استمرار المراقبة وإخطار الفريق الطبي."
+    elif cond_critical:
+        category = "حالة حرجة — تصعيد فوري"
+        pill_cls = "badge-red"
+        card_cls = "crit"
         formula = "s_crit : (P ∧ ¬S) → Critical_Alert"
         term = "(s_crit · t_crit)"
-        details = f"انخفاض SpO2 ({spo2:.1f}%) مصحوب بتغير في النبض ({hr:.0f}) أو الضغط الانقباضي ({sbp:.0f})."
-        action = "تصعيد فوري للإنذار إلى الطبيب المناوب وفريق العناية المركزة لتقييم الحالة."
-        reason = "اقترن انخفاض تشبع الأكسجين بتغير في المؤشرات الحيوية مقارنة بخط الأساس."
+        summary = (
+            f"رُصد انخفاض في تشبع الأكسجين ({spo2:.1f}%) مقترنًا بتغير في المؤشرات الحيوية المصاحبة "
+            f"(HR={hr:.0f}، SBP={sbp:.0f}) مقارنة بخط الأساس؛ مما يستدعي تصعيدًا عاجلًا وتقييمًا طبيًا مباشرًا."
+        )
+        counterfactual = (
+            "الاختيار البديل المضاد (Counterfactual): لو ظلت المؤشرات الحيوية المصاحبة مستقرة مع وجود "
+            "حركة واضحة وضعف جودة الإشارة، لتم تصنيف الحالة ضمن اشتباه الأثر الحركي أولًا."
+        )
+        action = "تصعيد فوري للإنذار إلى الطبيب المناوب وفريق العناية المركزة للتقييم السريري."
     else:
-        status_label = "مؤشرات مستقرة نسبيًا"
-        pill_class = "pill-ok"
-        phone_class = "phone-ok"
+        category = "مؤشرات مستقرة / متابعة اعتيادية"
+        pill_cls = "badge-green"
+        card_cls = "ok"
         formula = "s_norm : (¬P ∧ S) → Routine_Monitoring"
         term = "(s_norm · t_norm)"
-        details = f"SpO2 ({spo2:.1f}%) ضمن النطاق المرجعي وHR ({hr:.0f}) وSBP ({sbp:.0f}) مستقرة."
-        action = "تسجيل القراءة في السجل ومواصلة المراقبة الدورية."
-        reason = "المؤشرات الحيوية ضمن نطاق خط الأساس ولا توجد شروط إنذار حرج أو اضطراب."
+        summary = (
+            f"المؤشرات الحيوية مستقرة نسبيًا (SpO2={spo2:.1f}%، HR={hr:.0f}، SBP={sbp:.0f}، SQI={sqi:.2f}) "
+            f"ولا توجد مؤشرات حادة تستدعي تصعيد الإنذار."
+        )
+        counterfactual = (
+            "الاختيار البديل المضاد (Counterfactual): في حال هبوط SpO2 دون الحد المستهدف أو تغير "
+            "المؤشرات المصاحبة، يُعاد تقييم الحالة وفق قواعد الأثر الحركي أو التصعيد الحرج."
+        )
+        action = "تسجيل القراءة ومواصلة المراقبة الدورية."
 
-    justifications = [
+    evidences = [
         {
-            "نوع المبرر": "مبررات القياس والإشارة",
-            "الحد": "t_meas",
-            "التفاصيل": f"SpO2={spo2:.1f}%، HR={hr:.1f} bpm، SBP={sbp:.1f} mmHg، SQI={sqi:.2f}",
+            "title": f"هبوط SpO2 دون الحد (< {target_spo2:.0f}%)",
+            "sub": f"القيمة الحالية: {spo2:.1f}%",
+            "ok": p_low,
+            "badge": "متحقق" if p_low else "غير متحقق",
         },
         {
-            "نوع المبرر": "مبررات السياق الزمني والحركي",
-            "الحد": "t_ctx",
-            "التفاصيل": f"خط الأساس (HR≈{base_hr:.1f}, SBP≈{base_sbp:.1f})، حركة={'نعم' if motion else 'لا'}، استقرار={'نعم' if s_stable else 'لا'}",
+            "title": "أثر حركي أو ضعف إشارة (SQI < 0.50)",
+            "sub": f"حركة: {'نعم' if motion else 'لا'} | جودة الإشارة: {sqi:.2f}",
+            "ok": m_motion or q_low,
+            "badge": "مؤشر قائم" if (m_motion or q_low) else "طبيعي",
         },
         {
-            "نوع المبرر": "مبررات القواعد التشغيلية والسريرية",
-            "الحد": "s_rule",
-            "التفاصيل": f"القاعدة: {formula} | الحد المركب: {term}",
+            "title": "توافق النبض والضغط مع خط الأساس",
+            "sub": f"HR: {hr:.0f} (أساس ≈ {base_hr:.0f}) | SBP: {sbp:.0f} (أساس ≈ {base_sbp:.0f})",
+            "ok": s_stable,
+            "badge": "متوافق" if s_stable else "متغير",
         },
     ]
 
     return {
-        "status_label": status_label,
-        "pill_class": pill_class,
-        "phone_class": phone_class,
+        "category": category,
+        "pill_cls": pill_cls,
+        "card_cls": card_cls,
         "formula": formula,
         "term": term,
-        "details": details,
+        "summary": summary,
+        "counterfactual": counterfactual,
         "action": action,
-        "reason": reason,
-        "justifications": justifications,
+        "evidences": evidences,
     }
 
 
-def build_report(event: dict) -> str:
+def make_report_text(doctor: str, spo2: float, hr: float, sbp: float, sqi: float, motion: bool, res: dict, ack: str) -> str:
     lines = [
-        "تقرير حالة إنذار العناية المركزة — ICU-Guard Agent",
-        f"الوقت: {event['time']}",
-        f"الطبيب المناوب: {event['doctor']}",
-        f"القراءات: SpO2={event['spo2']}% | HR={event['hr']} bpm | SBP={event['sbp']} mmHg | SQI={event['sqi']:.2f} | حركة={event['motion']}",
-        f"الحالة: {event['status_label']}",
-        f"التفاصيل: {event['details']}",
-        f"القاعدة: {event['formula']}",
-        f"الحد التبريري المركب: {event['term']}",
-        f"الإجراء: {event['action']}",
-        f"السبب المنطقي: {event['reason']}",
-        f"الاستجابة: {event['ack']}",
+        "==========================================================",
+        "تقرير حالة وملخص التبرير — ICU-Guard Agent (سرير 04)",
+        "==========================================================",
+        f"التوقيت: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        f"الطبيب المناوب: {doctor}",
+        f"القراءات: SpO2={spo2:.1f}% | HR={hr:.0f} bpm | SBP={sbp:.0f} mmHg | SQI={sqi:.2f} | حركة={'نعم' if motion else 'لا'}",
+        f"التصنيف: {res['category']}",
+        f"القاعدة: {res['formula']}",
+        f"الحد التبريري المركب: {res['term']}",
+        f"الخلاصة التبريرية: {res['summary']}",
+        f"البديل المضاد: {res['counterfactual']}",
+        f"الإجراء المقترح: {res['action']}",
+        f"حالة الاستجابة: {ack}",
+        "==========================================================",
     ]
     return "\n".join(lines)
 
@@ -324,47 +459,96 @@ init_state()
 
 st.markdown(
     """
-    <div class="hero-banner">
-        <div class="hero-badge">وحدة العناية المركزة • سرير 04 • منطق التبرير القابل للتفسير</div>
-        <div class="hero-title">🩺 حارس العناية الذكي | ICU-Guard Agent</div>
-        <div class="hero-desc">
-            نظام مساند لتفسير الإنذارات الطبية وربط القراءات والمؤشرات بقواعد منطق التبرير وحدود التبرير، مع إبقاء التقييم السريري المرجع النهائي.
-        </div>
+    <div class="icu-header">
+        <h1>🩺 حارس العناية الذكي | ICU-Guard Agent</h1>
+        <p>منظومة ذكية لتفسير الإنذار السريري وتبرير القرارات الطبية وتقليل الإنذارات الكاذبة في غرف العناية المركزة</p>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-view = st.radio(
-    "اختر الشاشة:",
-    ["لوحة المراقبة والتنبيه (مع الهاتف)", "التبريرات المستخدمة والقواعد المنطقية"],
-    horizontal=True,
-)
-
-if view == "التبريرات المستخدمة والقواعد المنطقية":
-    st.markdown('<div class="card-surface">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">📐 التبريرات المستخدمة والقواعد المنطقية</div>', unsafe_allow_html=True)
+st.markdown('<div class="preset-bar">', unsafe_allow_html=True)
+p_c1, p_c2, p_c3, p_c4 = st.columns([1.15, 1.45, 1.1, 1.3])
+with p_c1:
+    if st.button("🟢 مؤشرات مستقرة", use_container_width=True, key="preset_stable_btn"):
+        apply_preset("stable")
+        st.rerun()
+with p_c2:
+    if st.button("🟡 اشتباه أثر حركي / حركة مريض", use_container_width=True, key="preset_motion_btn"):
+        apply_preset("motion")
+        st.rerun()
+with p_c3:
+    if st.button("🔴 حالة حرجة", use_container_width=True, key="preset_crit_btn"):
+        apply_preset("critical")
+        st.rerun()
+with p_c4:
     st.markdown(
-        "يُستخدم **منطق التبرير** لتوضيح كيف اشتقّ النظام النتيجة من المقدمات والبيانات والقواعد، "
-        "مع التمييز بين سلامة التبرير داخل النسق وبين ثبوت الحالة طبيًا."
+        "<div style='text-align:left; font-size:0.84rem; color:#1e293b; font-weight:800; padding-top:6px;'>"
+        "وحدة العناية المركزة • سرير 04 - ICU</div>",
+        unsafe_allow_html=True,
+    )
+st.markdown('</div>', unsafe_allow_html=True)
+
+col_nav, col_sync, col_save = st.columns([2.4, 1.0, 1.0])
+with col_nav:
+    screen = st.radio(
+        "اختر الشاشة:",
+        ["لوحة المراقبة والتنبيه", "شاشة التبريرات والقواعد المنطقية", "دليل الرموز والمؤشرات"],
+        horizontal=True,
+        label_visibility="collapsed",
+    )
+with col_sync:
+    if st.button("🔄 تحديث / إرسال بيانات", use_container_width=True):
+        st.session_state.last_sync = datetime.now().strftime("%H:%M:%S")
+        st.toast(f"تم تحديث البيانات في {st.session_state.last_sync}")
+with col_save:
+    save_clicked = st.button("💾 حفظ الأحداث (تصدير بيانات)", use_container_width=True)
+
+if screen == "دليل الرموز والمؤشرات":
+    st.markdown('<div class="sec-card">', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span>🏷️ دليل الرموز والمؤشرات في النظام</span></div>', unsafe_allow_html=True)
+    st.markdown(
+        "يوضح الجدول الآتي معنى كل رمز أو مؤشر مستخدم في لوحة المراقبة وشاشة التبريرات وهاتف الطبيب:"
+    )
+    guide_df = pd.DataFrame(
+        [
+            {"الرمز / الحالة": "مؤشرات مستقرة (الحالة الخضراء)", "الدلالة": "القراءات ضمن المعدل المرجعي وخط الأساس دون إنذار حرج."},
+            {"الرمز / الحالة": "اشتباه أثر حركي (الحالة الصفراء)", "الدلالة": "انخفاض SpO2 مع حركة المريض أو ضعف جودة الإشارة واستقرار المؤشرات المصاحبة."},
+            {"الرمز / الحالة": "حالة حرجة (الحالة الحمراء)", "الدلالة": "انخفاض تشبع الأكسجين مقترنًا بتغير في النبض أو الضغط يستدعي تصعيدًا عاجلًا."},
+            {"الرمز / الحالة": "SpO2", "الدلالة": "نسبة تشبع الأكسجين في الدم (%)، والحد المرجعي الافتراضي فيها 90%."},
+            {"الرمز / الحالة": "HR", "الدلالة": "معدل ضربات القلب مقاسًا بالنبضة في الدقيقة (bpm)."},
+            {"الرمز / الحالة": "SBP", "الدلالة": "ضغط الدم الانقباضي مقاسًا بالمليمتر الزئبقي (mmHg)."},
+            {"الرمز / الحالة": "SQI", "الدلالة": "مؤشر جودة الإشارة (Signal Quality Index) من 0.00 إلى 1.00."},
+            {"الرمز / الحالة": "s : (A → B) و (s · t)", "الدلالة": "صيغة منطق التبرير: s مبرر القاعدة، وt مبرر تحقق الشروط، و(s · t) الحد التبريري المركب للنتيجة."},
+        ]
+    )
+    st.dataframe(guide_df, use_container_width=True, hide_index=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+elif screen == "شاشة التبريرات والقواعد المنطقية":
+    st.markdown('<div class="sec-card">', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span>📐 التبريرات المستخدمة والقواعد المنطقية في النظام</span></div>', unsafe_allow_html=True)
+    st.markdown(
+        "يُوظَّف **منطق التبرير** لربط المعطيات والبيانات والقواعد التشغيلية بحدود تبرير قابلة للمراجعة، "
+        "مع التمييز بين سلامة الاستدلال داخل النسق وبين التقييم السريري النهائي."
     )
     c1, c2 = st.columns(2)
     with c1:
         st.markdown("#### 1- الشروط والقضايا الأساسية")
         st.latex(r"A = P \land M \land Q \land S")
-        st.markdown("- **P**: انخفاض تشبع الأكسجين (< 90%).")
-        st.markdown("- **M**: وجود حركة للمريض أثناء القراءة.")
+        st.markdown("- **P**: انخفاض تشبع الأكسجين دون الحد المستهدف.")
+        st.markdown("- **M**: وجود حركة للمريض أثناء تسجيل القراءة.")
         st.markdown("- **Q**: انخفاض مؤشر جودة الإشارة (< 0.50).")
-        st.markdown("- **S**: استقرار المؤشرات المصاحبة مقارنة بخط الأساس.")
+        st.markdown("- **S**: استقرار المؤشرات الحيوية المصاحبة مقارنة بخط الأساس.")
     with c2:
-        st.markdown("#### 2- قاعدة التطبيق (Application)")
+        st.markdown("#### 2- القاعدة وقاعدة التطبيق (Application)")
         st.latex(r"A \rightarrow B")
         st.latex(r"\frac{s:(A \rightarrow B) \qquad t:A}{(s \cdot t):B}")
-        st.markdown("يمثّل **s** مبرر القاعدة، و**t** مبرر تحقق الشروط، و**(s · t)** الحد التبريري المركب للنتيجة **B**.")
+        st.markdown("يمثّل **s** الحد التبريري للقاعدة، و**t** حد تحقق الشروط، و**(s · t)** الحد التبريري المركب للنتيجة **B**.")
     st.markdown('</div>', unsafe_allow_html=True)
 
-    st.markdown('<div class="card-surface">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">🧩 أنواع المبررات الثلاثة المعتمدة</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-card">', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span>🧩 أنواع المبررات الثلاثة المعتمدة</span></div>', unsafe_allow_html=True)
     df_types = pd.DataFrame(
         [
             {
@@ -388,160 +572,65 @@ if view == "التبريرات المستخدمة والقواعد المنطق�
     st.markdown('</div>', unsafe_allow_html=True)
 
 else:
-    st.markdown('<div class="card-surface">', unsafe_allow_html=True)
-    p_col, d_col = st.columns([2.2, 1.0])
-    with p_col:
-        preset = st.selectbox(
-            "سيناريو محاكاة جاهز:",
-            [
-                "المثال التطبيقي: SpO2=88%، HR=82، SBP=122، SQI=0.35، حركة=نعم",
-                "حدث حرج محتمل: SpO2=86%، HR=118، SBP=85، SQI=0.88",
-                "قاعدة احترازية: غياب السياق التاريخي وجودة الإشارة",
-                "استقرار طبيعي: SpO2=97%، HR=80، SBP=122، SQI=0.92",
-            ],
-        )
-    with d_col:
-        doctor_name = st.text_input("اسم الطبيب المناوب:", value="د. أحمد منصور — أخصائي ICU")
-    st.markdown('</div>', unsafe_allow_html=True)
+    col_main, col_phone = st.columns([2.15, 1.05], gap="medium")
 
-    d_spo2, d_hr, d_sbp, d_sqi, d_motion = 88.0, 82.0, 122.0, 0.35, True
-    d_hist, d_has_sqi = True, True
-    if preset.startswith("حدث حرج"):
-        d_spo2, d_hr, d_sbp, d_sqi, d_motion = 86.0, 118.0, 85.0, 0.88, False
-    elif preset.startswith("قاعدة احترازية"):
-        d_spo2, d_hr, d_sbp, d_sqi, d_motion = 89.0, 84.0, 120.0, 0.0, False
-        d_hist, d_has_sqi = False, False
-    elif preset.startswith("استقرار طبيعي"):
-        d_spo2, d_hr, d_sbp, d_sqi, d_motion = 97.0, 80.0, 122.0, 0.92, False
+    with col_main:
+        st.markdown('<div class="sec-card">', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title"><span>🖥️ محطة مراقبة المريض (سرير 04 - ICU)</span></div>', unsafe_allow_html=True)
 
-    col_ctrl, col_phone = st.columns([2.15, 1.1], gap="large")
+        doctor_name = st.text_input("الطبيب المناوب:", value="د. أحمد منصور — أخصائي العناية المركزة")
 
-    with col_ctrl:
-        st.markdown('<div class="card-surface">', unsafe_allow_html=True)
-        st.markdown('<div class="card-title">🖥️ محطة مراقبة المريض (سرير 04 - ICU)</div>', unsafe_allow_html=True)
-        s1, s2 = st.columns(2)
-        with s1:
-            spo2 = st.slider("تشبع الأكسجين SpO2 (%)", 50.0, 100.0, d_spo2, 0.5)
-            hr = st.slider("معدل النبض HR (bpm)", 30.0, 200.0, d_hr, 1.0)
-            sbp = st.slider("ضغط الدم الانقباضي SBP (mmHg)", 50.0, 240.0, d_sbp, 1.0)
-        with s2:
-            sqi = st.slider("مؤشر جودة الإشارة (SQI)", 0.0, 1.0, d_sqi, 0.01)
-            motion = st.checkbox("وجود حركة للمريض (M)", value=d_motion)
-            has_history = st.checkbox("توافر خط الأساس / القراءات السابقة", value=d_hist)
-            has_sqi = st.checkbox("توافر مؤشر جودة الإشارة", value=d_has_sqi)
+        r1, r2 = st.columns(2)
+        with r1:
+            spo2 = st.slider(
+                "تشبع الأكسجين SpO2 (%)",
+                50.0,
+                100.0,
+                float(st.session_state.sim_spo2),
+                0.5,
+                key="main_spo2",
+            )
+            hr = st.slider(
+                "معدل النبض HR (نبضة/دقيقة)",
+                30.0,
+                200.0,
+                float(st.session_state.sim_hr),
+                1.0,
+                key="main_hr",
+            )
+            sqi = st.slider(
+                "مؤشر جودة الإشارة (SQI)",
+                0.0,
+                1.0,
+                float(st.session_state.sim_sqi),
+                0.01,
+                key="main_sqi",
+            )
+        with r2:
+            target_spo2 = st.slider("الحد المستهدف لتشبع الأكسجين (%)", 80.0, 98.0, 90.0, 1.0)
+            sbp = st.slider(
+                "ضغط الدم الانقباضي SBP (ملم زئبقي)",
+                50.0,
+                240.0,
+                float(st.session_state.sim_sbp),
+                1.0,
+                key="main_sbp",
+            )
+            motion = st.checkbox(
+                "رصد حركة المريض / اضطراب حركي",
+                value=bool(st.session_state.sim_motion),
+                key="main_motion",
+            )
+            st.caption("محاكاة حركة المريض أو اضطراب الإشارة أثناء القياس")
+
         st.markdown('</div>', unsafe_allow_html=True)
 
-    hist_df = generate_history()
-    base_hr = float(hist_df["معدل النبض HR (bpm)"].mean())
-    base_sbp = float(hist_df["ضغط الدم الانقباضي SBP (mmHg)"].mean())
+        hist_df = generate_history()
+        base_hr = float(hist_df["معدل النبض HR"].mean())
+        base_sbp = float(hist_df["ضغط الدم الانقباضي SBP"].mean())
+        res = evaluate_case(spo2, target_spo2, hr, sbp, sqi, motion, base_hr, base_sbp)
 
-    res = analyze_alert(
-        spo2=spo2,
-        hr=hr,
-        sbp=sbp,
-        sqi=sqi,
-        motion=motion,
-        base_hr=base_hr,
-        base_sbp=base_sbp,
-        has_history=has_history,
-        has_sqi=has_sqi,
-    )
-
-    with col_phone:
-        st.markdown(
-            f"""
-            <div class="smart-phone">
-                <div class="phone-top">
-                    <span>📱 ICU-Guard Alert</span>
-                    <span>{datetime.now().strftime("%H:%M")}</span>
-                </div>
-                <div class="phone-section phone-doc">
-                    <div><strong>👨‍⚕️ الطبيب:</strong> {doctor_name}</div>
-                    <div><strong>🛏️ الموقع:</strong> العناية المركزة — سرير 04</div>
-                </div>
-                <div class="phone-section {res['phone_class']}">
-                    <div><strong>🚨 الحالة:</strong> {res['status_label']}</div>
-                    <div style="margin-top:4px;">{res['details']}</div>
-                    <div style="margin-top:6px; font-size:0.8rem;">
-                        SpO2: <strong>{spo2:.1f}%</strong> | HR: <strong>{hr:.0f}</strong> | SBP: <strong>{sbp:.0f}</strong> | SQI: <strong>{sqi:.2f}</strong>
-                    </div>
-                </div>
-                <div class="phone-section phone-ack">
-                    <div><strong>⚡ الإجراء المقترح:</strong> {res['action']}</div>
-                    <div style="margin-top:6px;"><strong>📌 الاستجابة:</strong> {st.session_state.doctor_ack}</div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
-        a_col1, a_col2 = st.columns(2)
-        with a_col1:
-            if st.button("✅ تأكيد الاستلام", use_container_width=True):
-                st.session_state.doctor_ack = f"تم الاستلام بواسطة {doctor_name} ({datetime.now().strftime('%H:%M')})"
-                st.rerun()
-        with a_col2:
-            if st.button("🩺 فحص سريري فوري", use_container_width=True):
-                st.session_state.doctor_ack = f"قيد الفحص السريري — {doctor_name} ({datetime.now().strftime('%H:%M')})"
-                st.rerun()
-
-    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
-
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
-        st.markdown(
-            f"""<div class="metric-box"><div class="metric-lbl">تشبع الأكسجين (SpO2)</div>
-            <div class="metric-num">{spo2:.1f}%</div><div class="metric-sub">الحد المرجعي: ≥ 90%</div></div>""",
-            unsafe_allow_html=True,
-        )
-    with k2:
-        st.markdown(
-            f"""<div class="metric-box"><div class="metric-lbl">معدل النبض (HR)</div>
-            <div class="metric-num">{hr:.0f} bpm</div><div class="metric-sub">خط الأساس: ≈ {base_hr:.1f}</div></div>""",
-            unsafe_allow_html=True,
-        )
-    with k3:
-        st.markdown(
-            f"""<div class="metric-box"><div class="metric-lbl">ضغط الدم الانقباضي (SBP)</div>
-            <div class="metric-num">{sbp:.0f} mmHg</div><div class="metric-sub">خط الأساس: ≈ {base_sbp:.1f}</div></div>""",
-            unsafe_allow_html=True,
-        )
-    with k4:
-        st.markdown(
-            f"""<div class="metric-box"><div class="metric-lbl">جودة الإشارة (SQI)</div>
-            <div class="metric-num">{sqi:.2f}</div><div class="metric-sub">حركة المريض: {'نعم' if motion else 'لا'}</div></div>""",
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("<div style='height:12px;'></div>", unsafe_allow_html=True)
-
-    st.markdown('<div class="card-surface">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">🧠 مبررات القرار المنطقي (Explainable Justification)</div>', unsafe_allow_html=True)
-    st.markdown(
-        f"""
-        <div class="just-panel">
-            <span class="{res['pill_class']}">{res['status_label']}</span>
-            <div><strong>القاعدة المعتمدة:</strong> <code>{res['formula']}</code> &nbsp;|&nbsp; <strong>الحد التبريري المركب:</strong> <code>{res['term']}</code></div>
-            <div style="margin-top:6px;"><strong>التفاصيل:</strong> {res['details']}</div>
-            <div style="margin-top:6px;"><strong>تفسير المبرر:</strong> {res['reason']}</div>
-            <div style="margin-top:6px;"><strong>الإجراء المقترح:</strong> {res['action']}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.dataframe(pd.DataFrame(res["justifications"]), use_container_width=True, hide_index=True)
-    st.markdown('</div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="card-surface">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">📈 التحليل الزمني للمؤشرات الحيوية</div>', unsafe_allow_html=True)
-    st.line_chart(
-        hist_df.set_index("اللحظة")[["تشبع الأكسجين SpO2 (%)", "معدل النبض HR (bpm)"]],
-        height=220,
-    )
-
-    b1, b2 = st.columns(2)
-    with b1:
-        if st.button("💾 تسجيل الحالة في سجل الأحداث", type="primary", use_container_width=True):
+        if save_clicked:
             st.session_state.events_log.append(
                 {
                     "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -550,60 +639,135 @@ else:
                     "hr": hr,
                     "sbp": sbp,
                     "sqi": sqi,
-                    "motion": "نعم" if motion else "لا",
-                    "status_label": res["status_label"],
-                    "details": res["details"],
-                    "formula": res["formula"],
+                    "motion": motion,
+                    "category": res["category"],
                     "term": res["term"],
-                    "action": res["action"],
-                    "reason": res["reason"],
-                    "ack": st.session_state.doctor_ack,
+                    "ack": st.session_state.ack_text,
                 }
             )
-            st.success("تم تسجيل الحالة والمبرر والاستجابة في السجل.")
-    with b2:
-        latest = (
-            st.session_state.events_log[-1]
-            if st.session_state.events_log
-            else {
-                "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                "doctor": doctor_name,
-                "spo2": spo2,
-                "hr": hr,
-                "sbp": sbp,
-                "sqi": sqi,
-                "motion": "نعم" if motion else "لا",
-                "status_label": res["status_label"],
-                "details": res["details"],
-                "formula": res["formula"],
-                "term": res["term"],
-                "action": res["action"],
-                "reason": res["reason"],
-                "ack": st.session_state.doctor_ack,
-            }
+            st.success("تم حفظ الحالة والمبرر في سجل الأحداث.")
+
+        st.markdown('<div class="sec-card">', unsafe_allow_html=True)
+        st.markdown(
+            f"""
+            <div class="sec-title">
+                <span>🧠 شاشة مبررات القرار المنطقي (Explainable Justification)</span>
+                <span class="{res['pill_cls']}">تصنيف الحالة: {res['category']}</span>
+            </div>
+            <div class="summary-box">
+                <div class="s-head">الخلاصة التبريرية للقرار:</div>
+                <div>{res['summary']}</div>
+                <div style="margin-top:6px; font-size:0.84rem; color:#0f172a;">
+                    <b>القاعدة:</b> <code>{res['formula']}</code> &nbsp;|&nbsp; <b>الحد التبريري المركب:</b> <code>{res['term']}</code>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        for ev in res["evidences"]:
+            badge_cls = "badge-amber" if ev["ok"] else "badge-green"
+            st.markdown(
+                f"""
+                <div class="item-row">
+                    <div>
+                        <div class="i-title">{ev['title']}</div>
+                        <div class="i-sub">{ev['sub']}</div>
+                    </div>
+                    <span class="{badge_cls}">{ev['badge']}</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        st.markdown(
+            f"""
+            <div class="item-row" style="background-color:#eff6ff; border-color:#93c5fd;">
+                <div style="font-size:0.84rem; color:#1e3a8a; font-weight:700;">
+                    {res['counterfactual']}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    with col_phone:
+        st.markdown(
+            f"""
+            <div class="phone-box">
+                <div class="phone-top-bar">
+                    <div class="p-app">📱 تطبيق الطبيب المناوب</div>
+                    <div class="p-sub">تنبيهات وحدة العناية المركزة (سرير 04)</div>
+                    <div class="p-doc">{doctor_name}</div>
+                </div>
+                <div class="phone-alert-banner">
+                    🔔 تنبيه فوري — {res['category']}
+                </div>
+                <div class="phone-row {res['card_cls']}">
+                    <div>
+                        <div class="r-label">تشبع الأكسجين</div>
+                        <div class="r-desc">الحد المستهدف {target_spo2:.0f}%</div>
+                    </div>
+                    <span class="r-val">{spo2:.1f}%</span>
+                </div>
+                <div class="phone-row {res['card_cls']}">
+                    <div>
+                        <div class="r-label">مستوى المستشعر</div>
+                        <div class="r-desc">مؤشر جودة الإشارة (SQI)</div>
+                    </div>
+                    <span class="r-val">{sqi:.2f}</span>
+                </div>
+                <div class="phone-row {res['card_cls']}">
+                    <div>
+                        <div class="r-label">تحليل أثر حركي</div>
+                        <div class="r-desc">النبض {hr:.0f} • الضغط {sbp:.0f}</div>
+                    </div>
+                    <span class="r-val">{res['term']}</span>
+                </div>
+                <div class="phone-row {res['card_cls']}">
+                    <div>
+                        <div class="r-label">مؤشر الحركة</div>
+                        <div class="r-desc">رصد حركة المريض أثناء القياس</div>
+                    </div>
+                    <span class="r-val">{'نعم' if motion else 'لا'}</span>
+                </div>
+                <div class="phone-note-box">
+                    <div class="n-title">مقتطف التبرير (Justification Summary)</div>
+                    <div>{res['summary']}</div>
+                    <div class="n-ack">📌 {st.session_state.ack_text}</div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+        if st.button("✓ تأكيد استلام التنبيه (Acknowledge)", use_container_width=True, type="primary"):
+            st.session_state.ack_text = f"تم تأكيد الاستلام ({datetime.now().strftime('%H:%M:%S')})"
+            st.rerun()
+
+        report_payload = make_report_text(
+            doctor_name, spo2, hr, sbp, sqi, motion, res, st.session_state.ack_text
         )
         st.download_button(
-            label="📥 تحميل تقرير الحالة والتبرير",
-            data=build_report(latest).encode("utf-8"),
-            file_name="icu_guard_report.txt",
+            label="📥 تحميل تقرير الحالة والقرار",
+            data=report_payload.encode("utf-8"),
+            file_name="icu_guard_case_report.txt",
             mime="text/plain",
             use_container_width=True,
         )
+
+    st.markdown('<div class="sec-card">', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span>📈 التحليل الزمني وترابط المؤشرات الحيوية</span></div>', unsafe_allow_html=True)
+    st.line_chart(
+        hist_df.set_index("اللحظة")[["تشبع الأكسجين SpO2 (%)", "معدل النبض HR"]],
+        height=210,
+    )
     st.markdown('</div>', unsafe_allow_html=True)
 
     if st.session_state.events_log:
-        st.markdown('<div class="card-surface">', unsafe_allow_html=True)
-        st.markdown('<div class="card-title">🗂️ سجل الأحداث والاستجابات</div>', unsafe_allow_html=True)
-        for i, ev in enumerate(reversed(st.session_state.events_log)):
-            real_i = len(st.session_state.events_log) - 1 - i
-            ca, cb = st.columns([4, 1])
-            with ca:
-                st.write(
-                    f"**[{ev['time']}]** — {ev['doctor']} | **{ev['status_label']}** | الحد: `{ev['term']}` | الاستجابة: **{ev['ack']}**"
-                )
-            with cb:
-                if "تم الاستلام" not in ev["ack"]:
-                    if st.button("تأكيد الاستلام", key=f"ack_{real_i}"):
-                        st.session_state.events_log[real_i]["ack"] = f"تم الاستلام بواسطة {doctor_name}"
-                        st.rerun()
+        st.markdown('<div class="sec-card">', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title"><span>🗂️ سجل الأحداث المحفوظة</span></div>', unsafe_allow_html=True)
+        st.dataframe(pd.DataFrame(st.session_state.events_log), use_container_width=True, hide_index=True)
         st.markdown('</div>', unsafe_allow_html=True)

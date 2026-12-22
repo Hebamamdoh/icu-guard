@@ -46,6 +46,42 @@ st.markdown(
         font-weight: 700 !important;
     }
 
+    div.stButton > button,
+    div.stDownloadButton > button {
+        background-color: #1e293b !important;
+        color: #ffffff !important;
+        border: 1.5px solid #475569 !important;
+        border-radius: 10px !important;
+        font-weight: 800 !important;
+        font-family: 'Cairo', sans-serif !important;
+    }
+    div.stButton > button *,
+    div.stDownloadButton > button * {
+        color: #ffffff !important;
+    }
+    div.stButton > button:hover,
+    div.stDownloadButton > button:hover {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        border-color: #94a3b8 !important;
+    }
+
+    .preset-btn-stable div.stButton > button {
+        background-color: #15803d !important;
+        border-color: #16a34a !important;
+        color: #ffffff !important;
+    }
+    .preset-btn-motion div.stButton > button {
+        background-color: #b45309 !important;
+        border-color: #d97706 !important;
+        color: #ffffff !important;
+    }
+    .preset-btn-crit div.stButton > button {
+        background-color: #b91c1c !important;
+        border-color: #dc2626 !important;
+        color: #ffffff !important;
+    }
+
     .icu-header {
         background: linear-gradient(95deg, #0b2559 0%, #143d8d 55%, #1d4ed8 100%);
         color: #ffffff;
@@ -97,7 +133,6 @@ st.markdown(
         gap: 8px;
     }
 
-    /* شارات الأيقونات البيضاء عالية التباين */
     .icon-badge-light {
         display: inline-flex;
         align-items: center;
@@ -111,15 +146,15 @@ st.markdown(
         font-weight: 800;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
-    .icon-badge-dark {
+    .icon-white-on-dark {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background-color: #ffffff;
-        color: #0f172a;
-        border: 1px solid #e2e8f0;
+        background-color: #1e293b;
+        color: #ffffff !important;
+        border: 1.5px solid #64748b;
         border-radius: 8px;
-        padding: 3px 9px;
+        padding: 3px 10px;
         font-size: 0.8rem;
         font-weight: 800;
     }
@@ -165,31 +200,31 @@ st.markdown(
     }
 
     .badge-amber {
-        background-color: #fef3c7;
-        color: #78350f;
-        border: 1px solid #f59e0b;
+        background-color: #b45309;
+        color: #ffffff !important;
+        border: 1px solid #d97706;
         border-radius: 999px;
-        padding: 3px 11px;
+        padding: 4px 12px;
         font-size: 0.78rem;
         font-weight: 800;
         white-space: nowrap;
     }
     .badge-red {
-        background-color: #fee2e2;
-        color: #7f1d1d;
-        border: 1px solid #ef4444;
+        background-color: #b91c1c;
+        color: #ffffff !important;
+        border: 1px solid #dc2626;
         border-radius: 999px;
-        padding: 3px 11px;
+        padding: 4px 12px;
         font-size: 0.78rem;
         font-weight: 800;
         white-space: nowrap;
     }
     .badge-green {
-        background-color: #dcfce7;
-        color: #14532d;
-        border: 1px solid #22c55e;
+        background-color: #15803d;
+        color: #ffffff !important;
+        border: 1px solid #16a34a;
         border-radius: 999px;
-        padding: 3px 11px;
+        padding: 4px 12px;
         font-size: 0.78rem;
         font-weight: 800;
         white-space: nowrap;
@@ -226,11 +261,11 @@ st.markdown(
         margin-top: 3px;
     }
     .phone-alert-banner {
-        background-color: #ffffff;
-        border: 1px solid #cbd5e1;
-        color: #0f172a;
+        background-color: #0f172a;
+        border: 1.5px solid #94a3b8;
+        color: #ffffff !important;
         border-radius: 8px;
-        padding: 7px 10px;
+        padding: 8px 10px;
         text-align: center;
         font-size: 0.82rem;
         font-weight: 800;
@@ -264,9 +299,9 @@ st.markdown(
         font-size: 0.74rem;
     }
     .phone-row .r-val {
-        background-color: #ffffff;
-        color: #0f172a;
-        border: 1.5px solid #94a3b8;
+        background-color: #1e293b;
+        color: #ffffff !important;
+        border: 1px solid #475569;
         border-radius: 6px;
         padding: 2px 8px;
         font-weight: 800;
@@ -289,11 +324,11 @@ st.markdown(
         margin-bottom: 4px;
     }
     .phone-note-box .n-ack {
-        color: #15803d;
-        background-color: #f0fdf4;
-        border: 1px solid #86efac;
+        color: #ffffff !important;
+        background-color: #15803d;
+        border: 1px solid #16a34a;
         border-radius: 6px;
-        padding: 5px 8px;
+        padding: 6px 8px;
         font-weight: 800;
         margin-top: 6px;
     }
@@ -385,7 +420,7 @@ def evaluate_case(
     cond_critical = p_low and ((not s_stable) or (sbp < 90.0))
 
     if cond_motion_artifact:
-        category = "اشتباه أثر حركي / حركة مريض"
+        category = "اشتباه أثر حركي/ حركة مريض"
         pill_cls = "badge-amber"
         card_cls = ""
         formula = "s : (A → B)   |   A = P ∧ M ∧ Q ∧ S"
@@ -401,7 +436,7 @@ def evaluate_case(
         )
         action = "تحقق عاجل من المستشعر وجودة الإشارة مع استمرار المراقبة وإخطار الفريق الطبي."
     elif cond_critical:
-        category = "حالة حرجة — تصعيد فوري"
+        category = "حالة حرجة"
         pill_cls = "badge-red"
         card_cls = "crit"
         formula = "s_crit : (P ∧ ¬S) → Critical_Alert"
@@ -440,7 +475,7 @@ def evaluate_case(
         },
         {
             "title": "أثر حركي أو ضعف إشارة (SQI < 0.50)",
-            "sub": f"حركة: {'نعم' if motion else 'لا'} | جودة الإشارة: {sqi:.2f}",
+            "sub": f"مؤشر الحركة: {'نعم' if motion else 'لا'} | جودة الإشارة: {sqi:.2f}",
             "ok": m_motion or q_low,
             "badge": "مؤشر قائم" if (m_motion or q_low) else "طبيعي",
         },
@@ -472,7 +507,7 @@ def make_report_text(doctor: str, spo2: float, hr: float, sbp: float, sqi: float
         "==========================================================",
         f"التوقيت: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
         f"الطبيب المناوب: {doctor}",
-        f"القراءات: SpO2={spo2:.1f}% | HR={hr:.0f} bpm | SBP={sbp:.0f} mmHg | SQI={sqi:.2f} | حركة={'نعم' if motion else 'لا'}",
+        f"القراءات: SpO2={spo2:.1f}% | HR={hr:.0f} bpm | SBP={sbp:.0f} mmHg | SQI={sqi:.2f} | مؤشر الحركة={'نعم' if motion else 'لا'}",
         f"التصنيف: {res['category']}",
         f"القاعدة: {res['formula']}",
         f"الحد التبريري المركب: {res['term']}",
@@ -498,28 +533,34 @@ st.markdown(
 )
 
 st.markdown('<div class="preset-bar">', unsafe_allow_html=True)
-p_c1, p_c2, p_c3, p_c4 = st.columns([1.15, 1.45, 1.1, 1.3])
+p_c1, p_c2, p_c3, p_c4 = st.columns([1.15, 1.5, 1.05, 1.3])
 with p_c1:
-    if st.button("🟢 مؤشرات مستقرة", use_container_width=True, key="preset_stable_btn"):
+    st.markdown('<div class="preset-btn-stable">', unsafe_allow_html=True)
+    if st.button("مؤشرات مستقرة", use_container_width=True, key="preset_stable_btn"):
         apply_preset("stable")
         st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
 with p_c2:
-    if st.button("🟡 اشتباه أثر حركي / حركة مريض", use_container_width=True, key="preset_motion_btn"):
+    st.markdown('<div class="preset-btn-motion">', unsafe_allow_html=True)
+    if st.button("اشتباه أثر حركي/ حركة مريض", use_container_width=True, key="preset_motion_btn"):
         apply_preset("motion")
         st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
 with p_c3:
-    if st.button("🔴 حالة حرجة", use_container_width=True, key="preset_crit_btn"):
+    st.markdown('<div class="preset-btn-crit">', unsafe_allow_html=True)
+    if st.button("حالة حرجة", use_container_width=True, key="preset_crit_btn"):
         apply_preset("critical")
         st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
 with p_c4:
     st.markdown(
         "<div style='text-align:left; font-size:0.84rem; color:#0f172a; font-weight:800; padding-top:6px;'>"
-        "<span class='icon-badge-light'>🏥 ICU</span> وحدة العناية المركزة • سرير 04</div>",
+        "<span class='icon-white-on-dark'>ICU</span> وحدة العناية المركزة • سرير 04</div>",
         unsafe_allow_html=True,
     )
 st.markdown('</div>', unsafe_allow_html=True)
 
-col_nav, col_sync, col_save = st.columns([2.4, 1.0, 1.0])
+col_nav, col_sync, col_save = st.columns([2.2, 1.1, 1.2])
 with col_nav:
     screen = st.radio(
         "اختر الشاشة:",
@@ -528,28 +569,28 @@ with col_nav:
         label_visibility="collapsed",
     )
 with col_sync:
-    if st.button("🔄 تحديث / إرسال بيانات", use_container_width=True):
+    if st.button("تحديث بيانات", use_container_width=True):
         st.session_state.last_sync = datetime.now().strftime("%H:%M:%S")
-        st.toast(f"تم تحديث البيانات في {st.session_state.last_sync}")
+        st.toast(f"تم تحديث بيانات في {st.session_state.last_sync}")
 with col_save:
-    save_clicked = st.button("💾 حفظ الأحداث (تصدير بيانات)", use_container_width=True)
+    save_clicked = st.button("حفظ الاستجابات", use_container_width=True)
 
 if screen == "دليل الرموز والمؤشرات":
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🏷️</span> دليل الرموز والمؤشرات في النظام</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-white-on-dark">دليل</span> دليل الرموز والمؤشرات في النظام</span></div>', unsafe_allow_html=True)
     st.markdown(
         "يوضح الجدول الآتي معنى كل رمز أو مؤشر مستخدم في لوحة المراقبة وشاشة التبريرات وهاتف الطبيب:"
     )
     guide_df = pd.DataFrame(
         [
-            {"الرمز / الحالة": "مؤشرات مستقرة (الحالة الخضراء)", "الدلالة": "القراءات ضمن المعدل المرجعي وخط الأساس دون إنذار حرج."},
-            {"الرمز / الحالة": "اشتباه أثر حركي (الحالة الصفراء)", "الدلالة": "انخفاض SpO2 مع حركة المريض أو ضعف جودة الإشارة واستقرار المؤشرات المصاحبة."},
-            {"الرمز / الحالة": "حالة حرجة (الحالة الحمراء)", "الدلالة": "انخفاض تشبع الأكسجين مقترنًا بتغير في النبض أو الضغط يستدعي تصعيدًا عاجلًا."},
+            {"الرمز / الحالة": "مؤشرات مستقرة", "الدلالة": "القراءات ضمن المعدل المرجعي وخط الأساس دون إنذار حرج."},
+            {"الرمز / الحالة": "اشتباه أثر حركي/ حركة مريض", "الدلالة": "انخفاض SpO2 مع حركة المريض أو ضعف جودة الإشارة واستقرار المؤشرات المصاحبة."},
+            {"الرمز / الحالة": "حالة حرجة", "الدلالة": "انخفاض تشبع الأكسجين مقترنًا بتغير في النبض أو الضغط يستدعي تصعيدًا عاجلًا."},
+            {"الرمز / الحالة": "مؤشر الحركة", "الدلالة": "رصد حركة المريض أو اضطراب المستشعر أثناء تسجيل القراءة."},
             {"الرمز / الحالة": "SpO2", "الدلالة": "نسبة تشبع الأكسجين في الدم (%)، والحد المرجعي الافتراضي فيها 90%."},
             {"الرمز / الحالة": "HR", "الدلالة": "معدل ضربات القلب مقاسًا بالنبضة في الدقيقة (bpm)."},
             {"الرمز / الحالة": "SBP", "الدلالة": "ضغط الدم الانقباضي مقاسًا بالمليمتر الزئبقي (mmHg)."},
             {"الرمز / الحالة": "SQI", "الدلالة": "مؤشر جودة الإشارة (Signal Quality Index) من 0.00 إلى 1.00."},
-            {"الرمز / الحالة": "s : (A → B) و (s · t)", "الدلالة": "صيغة منطق التبرير: s مبرر القاعدة، وt مبرر تحقق الشروط، و(s · t) الحد التبريري المركب للنتيجة."},
         ]
     )
     st.dataframe(guide_df, use_container_width=True, hide_index=True)
@@ -557,7 +598,7 @@ if screen == "دليل الرموز والمؤشرات":
 
 elif screen == "شاشة التبريرات والقواعد المنطقية":
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">📐</span> التبريرات المستخدمة والقواعد المنطقية في النظام</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-white-on-dark">منطق</span> التبريرات المستخدمة والقواعد المنطقية في النظام</span></div>', unsafe_allow_html=True)
     st.markdown(
         "يُوظَّف **منطق التبرير** لربط المعطيات والبيانات والقواعد التشغيلية بحدود تبرير قابلة للمراجعة، "
         "مع التمييز بين سلامة الاستدلال داخل النسق وبين التقييم السريري النهائي."
@@ -578,7 +619,7 @@ elif screen == "شاشة التبريرات والقواعد المنطقية":
     st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🧩</span> أنواع المبررات الثلاثة المعتمدة</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-white-on-dark">أنواع</span> أنواع المبررات الثلاثة المعتمدة</span></div>', unsafe_allow_html=True)
     df_types = pd.DataFrame(
         [
             {
@@ -606,7 +647,7 @@ else:
 
     with col_main:
         st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-        st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🖥️</span> محطة مراقبة المريض (سرير 04 - ICU)</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title"><span><span class="icon-white-on-dark">ICU-04</span> محطة مراقبة المريض (سرير 04 - ICU)</span></div>', unsafe_allow_html=True)
 
         doctor_name = st.text_input("الطبيب المناوب:", value="د. أحمد منصور — أخصائي العناية المركزة")
 
@@ -647,11 +688,11 @@ else:
                 key="main_sbp",
             )
             motion = st.checkbox(
-                "رصد حركة المريض / اضطراب حركي",
+                "مؤشر الحركة",
                 value=bool(st.session_state.sim_motion),
                 key="main_motion",
             )
-            st.caption("محاكاة حركة المريض أو اضطراب الإشارة أثناء القياس")
+            st.caption("مؤشر الحركة: محاكاة حركة المريض أو اضطراب المستشعر أثناء القياس")
 
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -669,20 +710,20 @@ else:
                     "hr": hr,
                     "sbp": sbp,
                     "sqi": sqi,
-                    "motion": motion,
+                    "مؤشر الحركة": "نعم" if motion else "لا",
                     "category": res["category"],
                     "term": res["term"],
                     "ack": st.session_state.ack_text,
                 }
             )
-            st.success("تم حفظ الحالة والمبرر في سجل الأحداث.")
+            st.success("تم حفظ الاستجابة والحالة والمبرر في سجل الأحداث.")
 
         st.markdown('<div class="sec-card">', unsafe_allow_html=True)
         st.markdown(
             f"""
             <div class="sec-title">
-                <span><span class="icon-badge-light">🧠</span> شاشة مبررات القرار المنطقي (Explainable Justification)</span>
-                <span class="{res['pill_cls']}">تصنيف الحالة: {res['category']}</span>
+                <span><span class="icon-white-on-dark">تبرير</span> شاشة مبررات القرار المنطقي (Explainable Justification)</span>
+                <span class="{res['pill_cls']}">{res['category']}</span>
             </div>
             <div class="summary-box">
                 <div class="s-head">الخلاصة التبريرية للقرار:</div>
@@ -727,12 +768,12 @@ else:
             f"""
             <div class="phone-box">
                 <div class="phone-top-bar">
-                    <div class="p-app"><span class="icon-badge-dark">📱</span> تطبيق الطبيب المناوب</div>
+                    <div class="p-app"><span class="icon-white-on-dark">هاتف</span> تطبيق الطبيب المناوب</div>
                     <div class="p-sub">تنبيهات وحدة العناية المركزة (سرير 04)</div>
                     <div class="p-doc">{doctor_name}</div>
                 </div>
                 <div class="phone-alert-banner">
-                    <span class="icon-badge-dark">🔔</span> تنبيه فوري — {res['category']}
+                    <span class="icon-white-on-dark">تنبيه</span> {res['category']}
                 </div>
                 <div class="phone-row {res['card_cls']}">
                     <div>
@@ -765,7 +806,7 @@ else:
                 <div class="phone-note-box">
                     <div class="n-title">مقتطف التبرير (Justification Summary)</div>
                     <div>{res['summary']}</div>
-                    <div class="n-ack"><span class="icon-badge-dark">📌</span> {st.session_state.ack_text}</div>
+                    <div class="n-ack"><span class="icon-white-on-dark">الاستجابة</span> {st.session_state.ack_text}</div>
                 </div>
             </div>
             """,
@@ -773,7 +814,7 @@ else:
         )
 
         st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
-        if st.button("✓ تأكيد استلام التنبيه (Acknowledge)", use_container_width=True, type="primary"):
+        if st.button("تأكيد استلام التنبيه (Acknowledge)", use_container_width=True, type="primary"):
             st.session_state.ack_text = f"تم تأكيد الاستلام ({datetime.now().strftime('%H:%M:%S')})"
             st.rerun()
 
@@ -781,7 +822,7 @@ else:
             doctor_name, spo2, hr, sbp, sqi, motion, res, st.session_state.ack_text
         )
         st.download_button(
-            label="📥 تحميل تقرير الحالة والقرار",
+            label="تحميل تقرير الحالة والقرار",
             data=report_payload.encode("utf-8"),
             file_name="icu_guard_case_report.txt",
             mime="text/plain",
@@ -789,7 +830,7 @@ else:
         )
 
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">📈</span> التحليل الزمني وترابط المؤشرات الحيوية</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-white-on-dark">زمني</span> التحليل الزمني وترابط المؤشرات الحيوية</span></div>', unsafe_allow_html=True)
     st.line_chart(
         hist_df.set_index("اللحظة")[["تشبع الأكسجين SpO2 (%)", "معدل النبض HR"]],
         height=210,
@@ -798,6 +839,6 @@ else:
 
     if st.session_state.events_log:
         st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-        st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🗂️</span> سجل الأحداث المحفوظة</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title"><span><span class="icon-white-on-dark">سجل</span> الاستجابات والأحداث المحفوظة</span></div>', unsafe_allow_html=True)
         st.dataframe(pd.DataFrame(st.session_state.events_log), use_container_width=True, hide_index=True)
         st.markdown('</div>', unsafe_allow_html=True)

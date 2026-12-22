@@ -97,6 +97,33 @@ st.markdown(
         gap: 8px;
     }
 
+    /* شارات الأيقونات البيضاء عالية التباين */
+    .icon-badge-light {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        color: #0f172a;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 4px 10px;
+        font-size: 0.86rem;
+        font-weight: 800;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .icon-badge-dark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        color: #0f172a;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 3px 9px;
+        font-size: 0.8rem;
+        font-weight: 800;
+    }
+
     .summary-box {
         background-color: #f0fdf4;
         border: 1px solid #86efac;
@@ -169,18 +196,18 @@ st.markdown(
     }
 
     .phone-box {
-        background-color: #0f172a;
-        border: 4px solid #334155;
+        background-color: #1e293b;
+        border: 4px solid #e2e8f0;
         border-radius: 26px;
         padding: 14px 12px;
-        color: #f8fafc;
+        color: #ffffff;
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
     }
     .phone-top-bar {
         text-align: center;
         padding-bottom: 8px;
         margin-bottom: 10px;
-        border-bottom: 1px solid #334155;
+        border-bottom: 1px solid #475569;
     }
     .phone-top-bar .p-app {
         color: #ffffff;
@@ -188,30 +215,30 @@ st.markdown(
         font-size: 0.96rem;
     }
     .phone-top-bar .p-sub {
-        color: #cbd5e1;
+        color: #e2e8f0;
         font-size: 0.76rem;
         margin-top: 2px;
     }
     .phone-top-bar .p-doc {
-        color: #93c5fd;
+        color: #bae6fd;
         font-size: 0.8rem;
         font-weight: 700;
         margin-top: 3px;
     }
     .phone-alert-banner {
-        background-color: #1e293b;
-        border: 1px solid #475569;
-        color: #ffffff;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
         border-radius: 8px;
         padding: 7px 10px;
         text-align: center;
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         font-weight: 800;
         margin-bottom: 10px;
     }
     .phone-row {
-        background-color: #1e293b;
-        border-right: 4px solid #f59e0b;
+        background-color: #f8fafc;
+        border-right: 5px solid #f59e0b;
         border-radius: 8px;
         padding: 8px 10px;
         margin-bottom: 8px;
@@ -219,26 +246,27 @@ st.markdown(
         justify-content: space-between;
         align-items: center;
         gap: 8px;
-        color: #f8fafc;
+        color: #0f172a;
         font-size: 0.8rem;
     }
     .phone-row.crit {
         border-right-color: #ef4444;
     }
     .phone-row.ok {
-        border-right-color: #10b981;
+        border-right-color: #16a34a;
     }
     .phone-row .r-label {
-        color: #ffffff;
-        font-weight: 700;
+        color: #0f172a;
+        font-weight: 800;
     }
     .phone-row .r-desc {
-        color: #cbd5e1;
+        color: #334155;
         font-size: 0.74rem;
     }
     .phone-row .r-val {
-        background-color: #334155;
-        color: #ffffff;
+        background-color: #ffffff;
+        color: #0f172a;
+        border: 1.5px solid #94a3b8;
         border-radius: 6px;
         padding: 2px 8px;
         font-weight: 800;
@@ -246,26 +274,28 @@ st.markdown(
         white-space: nowrap;
     }
     .phone-note-box {
-        background-color: #1e293b;
-        border: 1px solid #334155;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
         border-radius: 10px;
         padding: 10px;
         margin-top: 8px;
-        color: #f1f5f9;
+        color: #0f172a;
         font-size: 0.78rem;
         line-height: 1.6;
     }
     .phone-note-box .n-title {
-        color: #93c5fd;
+        color: #0b2559;
         font-weight: 800;
         margin-bottom: 4px;
     }
     .phone-note-box .n-ack {
-        color: #fde68a;
-        font-weight: 700;
+        color: #15803d;
+        background-color: #f0fdf4;
+        border: 1px solid #86efac;
+        border-radius: 6px;
+        padding: 5px 8px;
+        font-weight: 800;
         margin-top: 6px;
-        padding-top: 6px;
-        border-top: 1px solid #334155;
     }
     </style>
     """,
@@ -460,7 +490,7 @@ init_state()
 st.markdown(
     """
     <div class="icu-header">
-        <h1>🩺 حارس العناية الذكي | ICU-Guard Agent</h1>
+        <h1><span class="icon-badge-light">🩺</span> حارس العناية الذكي | ICU-Guard Agent</h1>
         <p>منظومة ذكية لتفسير الإنذار السريري وتبرير القرارات الطبية وتقليل الإنذارات الكاذبة في غرف العناية المركزة</p>
     </div>
     """,
@@ -483,8 +513,8 @@ with p_c3:
         st.rerun()
 with p_c4:
     st.markdown(
-        "<div style='text-align:left; font-size:0.84rem; color:#1e293b; font-weight:800; padding-top:6px;'>"
-        "وحدة العناية المركزة • سرير 04 - ICU</div>",
+        "<div style='text-align:left; font-size:0.84rem; color:#0f172a; font-weight:800; padding-top:6px;'>"
+        "<span class='icon-badge-light'>🏥 ICU</span> وحدة العناية المركزة • سرير 04</div>",
         unsafe_allow_html=True,
     )
 st.markdown('</div>', unsafe_allow_html=True)
@@ -506,7 +536,7 @@ with col_save:
 
 if screen == "دليل الرموز والمؤشرات":
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span>🏷️ دليل الرموز والمؤشرات في النظام</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🏷️</span> دليل الرموز والمؤشرات في النظام</span></div>', unsafe_allow_html=True)
     st.markdown(
         "يوضح الجدول الآتي معنى كل رمز أو مؤشر مستخدم في لوحة المراقبة وشاشة التبريرات وهاتف الطبيب:"
     )
@@ -527,7 +557,7 @@ if screen == "دليل الرموز والمؤشرات":
 
 elif screen == "شاشة التبريرات والقواعد المنطقية":
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span>📐 التبريرات المستخدمة والقواعد المنطقية في النظام</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">📐</span> التبريرات المستخدمة والقواعد المنطقية في النظام</span></div>', unsafe_allow_html=True)
     st.markdown(
         "يُوظَّف **منطق التبرير** لربط المعطيات والبيانات والقواعد التشغيلية بحدود تبرير قابلة للمراجعة، "
         "مع التمييز بين سلامة الاستدلال داخل النسق وبين التقييم السريري النهائي."
@@ -548,7 +578,7 @@ elif screen == "شاشة التبريرات والقواعد المنطقية":
     st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span>🧩 أنواع المبررات الثلاثة المعتمدة</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🧩</span> أنواع المبررات الثلاثة المعتمدة</span></div>', unsafe_allow_html=True)
     df_types = pd.DataFrame(
         [
             {
@@ -576,7 +606,7 @@ else:
 
     with col_main:
         st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-        st.markdown('<div class="sec-title"><span>🖥️ محطة مراقبة المريض (سرير 04 - ICU)</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🖥️</span> محطة مراقبة المريض (سرير 04 - ICU)</span></div>', unsafe_allow_html=True)
 
         doctor_name = st.text_input("الطبيب المناوب:", value="د. أحمد منصور — أخصائي العناية المركزة")
 
@@ -651,7 +681,7 @@ else:
         st.markdown(
             f"""
             <div class="sec-title">
-                <span>🧠 شاشة مبررات القرار المنطقي (Explainable Justification)</span>
+                <span><span class="icon-badge-light">🧠</span> شاشة مبررات القرار المنطقي (Explainable Justification)</span>
                 <span class="{res['pill_cls']}">تصنيف الحالة: {res['category']}</span>
             </div>
             <div class="summary-box">
@@ -697,12 +727,12 @@ else:
             f"""
             <div class="phone-box">
                 <div class="phone-top-bar">
-                    <div class="p-app">📱 تطبيق الطبيب المناوب</div>
+                    <div class="p-app"><span class="icon-badge-dark">📱</span> تطبيق الطبيب المناوب</div>
                     <div class="p-sub">تنبيهات وحدة العناية المركزة (سرير 04)</div>
                     <div class="p-doc">{doctor_name}</div>
                 </div>
                 <div class="phone-alert-banner">
-                    🔔 تنبيه فوري — {res['category']}
+                    <span class="icon-badge-dark">🔔</span> تنبيه فوري — {res['category']}
                 </div>
                 <div class="phone-row {res['card_cls']}">
                     <div>
@@ -735,7 +765,7 @@ else:
                 <div class="phone-note-box">
                     <div class="n-title">مقتطف التبرير (Justification Summary)</div>
                     <div>{res['summary']}</div>
-                    <div class="n-ack">📌 {st.session_state.ack_text}</div>
+                    <div class="n-ack"><span class="icon-badge-dark">📌</span> {st.session_state.ack_text}</div>
                 </div>
             </div>
             """,
@@ -759,7 +789,7 @@ else:
         )
 
     st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-    st.markdown('<div class="sec-title"><span>📈 التحليل الزمني وترابط المؤشرات الحيوية</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sec-title"><span><span class="icon-badge-light">📈</span> التحليل الزمني وترابط المؤشرات الحيوية</span></div>', unsafe_allow_html=True)
     st.line_chart(
         hist_df.set_index("اللحظة")[["تشبع الأكسجين SpO2 (%)", "معدل النبض HR"]],
         height=210,
@@ -768,6 +798,6 @@ else:
 
     if st.session_state.events_log:
         st.markdown('<div class="sec-card">', unsafe_allow_html=True)
-        st.markdown('<div class="sec-title"><span>🗂️ سجل الأحداث المحفوظة</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="sec-title"><span><span class="icon-badge-light">🗂️</span> سجل الأحداث المحفوظة</span></div>', unsafe_allow_html=True)
         st.dataframe(pd.DataFrame(st.session_state.events_log), use_container_width=True, hide_index=True)
         st.markdown('</div>', unsafe_allow_html=True)

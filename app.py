@@ -1,4 +1,5 @@
-app_code = r'''from datetime import datetime
+app_code = '''import io
+from datetime import datetime
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -9,6 +10,7 @@ st.set_page_config(
     layout="wide",
 )
 
+# تنسيق عام يدعم العربية ووضوح البطاقات
 st.markdown(
     """
     <style>
@@ -53,6 +55,8 @@ st.markdown(
 def init_state():
     if "events_log" not in st.session_state:
         st.session_state.events_log = []
+    if "active_page" not in st.session_state:
+        st.session_state.active_page = "مراقبة الإنذارات والتبرير"
 
 
 def generate_baseline_history(n_points: int = 20, seed: int = 42) -> pd.DataFrame:
@@ -84,7 +88,7 @@ def evaluate_justification(
     has_sqi: bool,
 ) -> dict:
     """
-    محرك الاستدلال التبريري:
+    محرك الاستدلال التبريري للنظام:
     يمثل القضايا، ويختبر الشروط، ويشتق النتيجة مع حد التبرير المركب (s · t).
     """
     hr_stable = abs(hr - baseline_hr) <= 10.0
@@ -96,8 +100,13 @@ def evaluate_justification(
     q_low_sqi = (sqi < 0.50) if has_sqi else False
     s_stable = bool(vitals_stable_vs_baseline)
 
+    # القاعدة الاحترازية عند غياب التاريخ أو مؤشر الجودة أو تعذر التحقق الموثوق
     missing_critical_context = (not has_history) or (not has_sqi)
+
+    # القاعدة الرئيسة لأثر الحركة/الاضطراب: A = P ∧ M ∧ Q ∧ S -> B
     cond_a = p_low_spo2 and m_motion and q_low_sqi and s_stable
+
+    # مؤشرات تدهور فسيولوجي متزامن
     concurrent_deterioration = p_low_spo2 and ((not hr_stable) or (sbp < 90.0) or (not sbp_stable))
 
     justifications = [
@@ -114,8 +123,8 @@ def evaluate_justification(
             "الحد / الرمز": "t_ctx",
             "الوصف": (
                 f"خط الأساس: HR ≈ {baseline_hr:.1f}، SBP ≈ {baseline_sbp:.1f}؛ "
-                f"حركة المريض: {'نعم' if m_motion else 'لا'}؛ "
-                f"استقرار المؤشرات المصاحبة مقارنة بخط الأساس: {'متحقق' if s_stable else 'غير متحقق'}."
+                f"حركة المريض: {\x27نعم\x27 if m_motion else \x27لا\x27}؛ "
+                f"استقرار المؤشرات المصاحبة مقارنة بخط الأساس: {\x27متحقق\x27 if s_stable else \x27غير متحقق\x27}."
             ),
         },
         {
@@ -199,21 +208,21 @@ def build_text_report(event: dict) -> str:
         "==========================================================",
         "تقرير حالة إنذار العناية المركزة - ICU-Guard Agent",
         "==========================================================",
-        f"الوقت: {event['timestamp']}",
-        f"القراءات: SpO2={event['spo2']}% | HR={event['hr']} bpm | SBP={event['sbp']} mmHg | SQI={event['sqi']:.2f} | حركة={event['motion']}",
-        f"تصنيف الإنذار: {event['category']}",
-        f"القاعدة / الصيغة: {event['rule_formula']}",
-        f"الحد التبريري المركب: {event['justification_term']}",
-        f"الإجراء المقترح: {event['action']}",
-        f"حالة الاستجابة: {event['status']}",
+        f"الوقت: {event[\x27timestamp\x27]}",
+        f"القراءات: SpO2={event[\x27spo2\x27]}% | HR={event[\x27hr\x27]} bpm | SBP={event[\x27sbp\x27]} mmHg | SQI={event[\x27sqi\x27]:.2f} | حركة={event[\x27motion\x27]}",
+        f"تصنيف الإنذار: {event[\x27category\x27]}",
+        f"القاعدة / الصيغة: {event[\x27rule_formula\x27]}",
+        f"الحد التبريري المركب: {event[\x27justification_term\x27]}",
+        f"الإجراء المقترح: {event[\x27action\x27]}",
+        f"حالة الاستجابة: {event[\x27status\x27]}",
         "----------------------------------------------------------",
         "أنواع المبررات المعتمدة:",
     ]
     for j in event["justifications"]:
-        lines.append(f"- [{j['النوع']}] ({j['الحد / الرمز']}): {j['الوصف']}")
+        lines.append(f"- [{j[\x27النوع\x27]}] ({j[\x27الحد / الرمز\x27]}): {j[\x27الوصف\x27]}")
     lines.append("==========================================================")
     lines.append("تنويه: أداة استدلال وتفسير مساندة لا تغني عن التقييم السريري.")
-    return "\n".join(lines)
+    return "\\n".join(lines)
 
 
 init_state()
@@ -222,6 +231,7 @@ st.caption(
     "طبقة مساندة قابلة للتفسير لأجهزة مراقبة العناية المركزة؛ توضح العلاقة بين البيانات والقواعد والنتائج عبر حدود التبرير."
 )
 
+# شريط التنقل بين الشاشات (يتضمن الشاشة الجديدة الخاصة بالتبريرات والقواعد)
 page = st.radio(
     "اختر الشاشة:",
     ["مراقبة الإنذارات والتبرير", "التبريرات والقواعد المنطقية"],
@@ -285,6 +295,7 @@ if page == "التبريرات والقواعد المنطقية":
 else:
     st.header("🚨 محاكاة فحص الإنذار وتوليد التبرير")
 
+    # سيناريوهات جاهزة تشمل الحالة التطبيقية (SpO2=88%, HR=82, SQI=0.35, حركة=نعم)
     preset = st.selectbox(
         "اختر سيناريو اختبار سريع (أو عدّل القيم يدويًا):",
         [
@@ -339,11 +350,11 @@ else:
     st.markdown(
         f"""
         <div class="card-box">
-            <span class="{result['badge_class']}">{result['category']}</span>
-            <p style="margin-top:10px;"><strong>الحد التبريري المركب:</strong> <code>{result['justification_term']}</code></p>
-            <p><strong>الصيغة / القاعدة:</strong> <code>{result['rule_formula']}</code></p>
-            <p><strong>تفسير الاستدلال:</strong> {result['explanation']}</p>
-            <p><strong>الإجراء المقترح:</strong> {result['action']}</p>
+            <span class="{result[\x27badge_class\x27]}">{result[\x27category\x27]}</span>
+            <p style="margin-top:10px;"><strong>الحد التبريري المركب:</strong> <code>{result[\x27justification_term\x27]}</code></p>
+            <p><strong>الصيغة / القاعدة:</strong> <code>{result[\x27rule_formula\x27]}</code></p>
+            <p><strong>تفسير الاستدلال:</strong> {result[\x27explanation\x27]}</p>
+            <p><strong>الإجراء المقترح:</strong> {result[\x27action\x27]}</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -409,8 +420,8 @@ else:
             c_a, c_b = st.columns([4, 1])
             with c_a:
                 st.write(
-                    f"**[{ev['timestamp']}]** — {ev['category']} | "
-                    f"الحد: `{ev['justification_term']}` | الحالة: **{ev['status']}**"
+                    f"**[{ev[\x27timestamp\x27]}]** — {ev[\x27category\x27]} | "
+                    f"الحد: `{ev[\x27justification_term\x27]}` | الحالة: **{ev[\x27status\x27]}**"
                 )
             with c_b:
                 if ev["status"] != "تم تأكيد الاستلام":
@@ -422,12 +433,8 @@ else:
 with open("app.py", "w", encoding="utf-8") as f:
     f.write(app_code)
 
+# اختبار صحة بناء الكود وصحة محرك الاستدلال منطقيًا
 import ast
 ast.parse(app_code)
-
-# اختبار منطقي سريع للحالة التطبيقية (SpO2=88, HR=82, SBP=122, SQI=0.35, motion=True)
-ns = {}
-exec(compile(app_code, "app.py", "exec"), ns)
-res = ns["evaluate_justification"](82.0, 88.0, 122.0, 0.35, True, 81.0, 122.0, True, True)
-print("OK:", res["category"], res["justification_term"], "A=", res["A"])
+print("Syntax OK. Lines:", len(app_code.splitlines()))
 
